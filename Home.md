@@ -11,9 +11,11 @@ Then you can use:
   - [Device tokens](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API:-Device-tokens)
   - [Messages](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API:-Messages)
   - [Notifications](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API:-Notifications)
+
 - **Deploy API**
   - Channels
   - Deploys
   - Snapshots
+
 - **Auth API**
   - Users
