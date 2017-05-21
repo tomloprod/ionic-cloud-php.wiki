@@ -10,4 +10,9 @@
   - [Notifications](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API:-Notifications)
 
 - _Deploy API_
+  - Channels
+  - Deploys
+  - Snapshots
+
 - _Auth API_
+  - Users
