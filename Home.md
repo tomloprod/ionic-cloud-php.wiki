@@ -3,7 +3,7 @@
 Library that allows you to consume the **Ionic Cloud API**: *Push*, *Auth* and *Deploy*.
 
 - [Installation](https://github.com/tomloprod/ionic-cloud-php/wiki/Installation)
-- Configuration
+- [Configuration](https://github.com/tomloprod/ionic-cloud-php/wiki/Configuration)
 
 Then you can use:
 
