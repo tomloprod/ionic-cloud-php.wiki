@@ -6,7 +6,7 @@
 **Endpoints:**
 - [Push API](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API)
   - [Device tokens](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API:-Device-tokens)
-  - Messages
+  - [Messages](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API:-Messages)
   - Notifications
 
 - Deploy API
