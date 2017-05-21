@@ -141,7 +141,7 @@ try {
 }
 ```
 
-**5) Update an specific token:**
+**7) Update an specific token:**
 
 ```php
 try {
@@ -156,7 +156,7 @@ try {
 }
 ```
 
-**6) Delete a device related to the device token:**
+**8) Delete a device related to the device token:**
 
 ```php
 try {
