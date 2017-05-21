@@ -12,4 +12,8 @@ Then you can use:
   - [Messages](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API:-Messages)
   - [Notifications](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API:-Notifications)
 - **Deploy API**
+  - Channels
+  - Deploys
+  - Snapshots
 - **Auth API**
+  - Users
