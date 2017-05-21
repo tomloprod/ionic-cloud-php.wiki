@@ -4,10 +4,10 @@
 - [Configuration](https://github.com/tomloprod/ionic-cloud-php/wiki/Configuration)
 
 **Endpoints:**
-- Push API
+- _Push API_
   - [Device tokens](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API:-Device-tokens)
   - [Messages](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API:-Messages)
   - [Notifications](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API:-Notifications)
 
-- Deploy API
-- Auth API
+- _Deploy API_
+- _Auth API_
