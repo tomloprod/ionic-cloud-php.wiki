@@ -19,11 +19,11 @@ echo $e->getLink();
 First, instance an object as follow:
 
 ```php
-use Tomloprod\IonicApi\Push,
-    Tomloprod\IonicApi\Exception\RequestException;
+use Tomloprod\IonicCloud\IonicCloudApi,
+    Tomloprod\IonicCloud\Exception\RequestException;
 
 
-$ionicPushApi = new Push($ionicProfile, $ionicAPIToken);
+$ionicCloudApi = new IonicCloudApi($ionicProfile, $ionicAPIToken);
 ```
 
 Then you can interact (*list, remove, create, ...*) with `device tokens`, `messages` and `notifications`.
@@ -38,7 +38,7 @@ Remember that all the interactions returns an **ApiResponse** object instance, e
 ```php
 try {
 
-  $response = $ionicPushApi->deviceTokens->paginatedList([
+  $response = $ionicCloudApi->push->deviceTokens->paginatedList([
       // Determines whether to include invalidated tokens (boolean)
       'show_invalid' => 1,
       // Only display tokens associated with the User ID (string)
@@ -63,7 +63,7 @@ try {
 ```php
 try {
 
-  $response = $ionicPushApi->deviceTokens->listAssociatedUsers($desiredDeviceToken, [
+  $response = $ionicCloudApi->push->deviceTokens->listAssociatedUsers($desiredDeviceToken, [
       // Sets the number of items to return per page (integer)
       'page_size' => 1,
       // Sets the page number (integer)
@@ -84,7 +84,7 @@ try {
 
   $deviceToken = "c686...";
   $userId = "a99ee...";
-  $ionicPushApi->deviceTokens->associateUser($deviceToken, $userId);
+  $ionicCloudApi->push->deviceTokens->associateUser($deviceToken, $userId);
 
   // The user has been associated.
 
@@ -100,7 +100,7 @@ try {
 
   $deviceToken = "c686...";
   $userId = "a99ee...";
-  $ionicPushApi->deviceTokens->dissociateUser($deviceToken, $userId);
+  $ionicCloudApi->push->deviceTokens->dissociateUser($deviceToken, $userId);
 
   // The user has been dissociated.
 
@@ -114,7 +114,7 @@ try {
 ```php
 try {
 
-  $response = $ionicPushApi->deviceTokens->create([
+  $response = $ionicCloudApi->push->deviceTokens->create([
       // Device token (string)
       'token' => $newToken,
       // User ID. Associate the token with the User (string)
@@ -133,7 +133,7 @@ try {
 ```php
 try {
 
-  $response = $ionicPushApi->deviceTokens->retrieve($desiredDeviceToken);
+  $response = $ionicCloudApi->push->deviceTokens->retrieve($desiredDeviceToken);
 
   // Do what you want with $response->data
 
@@ -148,7 +148,7 @@ try {
 try {
 
   $isValid = true; // Determines whether the device token is valid (boolean)
-  $ionicPushApi->deviceTokens->update($desiredDeviceToken, ['valid' => $isValid]);
+  $ionicCloudApi->push->deviceTokens->update($desiredDeviceToken, ['valid' => $isValid]);
 
   // The device token has been updated.
 
@@ -162,7 +162,7 @@ try {
 ```php
 try {
 
-  $ionicPushApi->deviceTokens->delete($desiredDeviceToken);
+  $ionicCloudApi->push->deviceTokens->delete($desiredDeviceToken);
 
   // The device token has been deleted.
 
@@ -177,7 +177,7 @@ try {
 
 ```php
 try {
-  $response = $ionicPushApi->messages->retrieve($desiredMessageId);
+  $response = $ionicCloudApi->push->messages->retrieve($desiredMessageId);
 
   // Do what you want with $response->data
 
@@ -190,7 +190,7 @@ try {
 
 ```php
 try {
-  $ionicPushApi->messages->delete($desiredMessageId);
+  $ionicCloudApi->push->messages->delete($desiredMessageId);
 
   // The message has been deleted.
 
@@ -206,7 +206,7 @@ try {
 
 try {
 
-  $response = $ionicPushApi->notifications->paginatedList([
+  $response = $ionicCloudApi->push->notifications->paginatedList([
       // Sets the number of items to return per page (integer)
       'page_size' => 1,
       // Sets the page number (integer)
@@ -232,7 +232,7 @@ try {
 ```php
 try {
 
-  $response = $ionicPushApi->notifications->retrieve($desiredNotificationId);
+  $response = $ionicCloudApi->push->notifications->retrieve($desiredNotificationId);
 
   // Do what you want with $response->data
 
@@ -245,7 +245,7 @@ try {
 
 ```php
 try {
-  $ionicPushApi->notifications->delete($desiredNotificationId);
+  $ionicCloudApi->push->notifications->delete($desiredNotificationId);
 
   // Notification has been deleted.
 
@@ -259,7 +259,7 @@ try {
 ```php
 try {
 ?
-  $responses = $ionicPushApi->notifications->deleteAll();
+  $responses = $ionicCloudApi->push->notifications->deleteAll();
 
   // Notifications have been deleted.
 
@@ -273,7 +273,7 @@ try {
 ```php
 try {
 
-  $response = $ionicPushApi->notifications->listMessages($desiredNotificationId, [
+  $response = $ionicCloudApi->push->notifications->listMessages($desiredNotificationId, [
       // Sets the number of items to return per page (integer)
       'page_size' => 1,
       // Sets the page number (integer)
@@ -361,14 +361,14 @@ $scheduled = '2016-12-10 10:30:10';
 $sound = 'default';
 
 // Configure notification:
-$ionicPushApi->notifications->setConfig($notificationConfig, $notificationPayload, $silent, $scheduled, $sound);
+$ionicCloudApi->push->notifications->setConfig($notificationConfig, $notificationPayload, $silent, $scheduled, $sound);
 
 try {
 
   // Send notification...
-  $response = $ionicPushApi->notifications->sendNotificationToAll(); // ...to all registered devices
+  $response = $ionicCloudApi->push->notifications->sendNotificationToAll(); // ...to all registered devices
   // or
-  $response = $ionicPushApi->notifications->sendNotification([$desiredToken1, $desiredToken2, $desiredToken3]); // ...to some devices
+  $response = $ionicCloudApi->push->notifications->sendNotification([$desiredToken1, $desiredToken2, $desiredToken3]); // ...to some devices
 
   // Do what you want with $response->data
 
@@ -455,12 +455,12 @@ $scheduled = '2016-12-10 10:30:10';
 $sound = 'default';
 
 // Configure new notification:
-$ionicPushApi->notifications->setConfig($notificationConfig, $notificationPayload, $silent, $scheduled, $sound);
+$ionicCloudApi->push->notifications->setConfig($notificationConfig, $notificationPayload, $silent, $scheduled, $sound);
 
 try {
 
   // Replace notification with new configuration
-  $response = $ionicPushApi->notifications->replace($notificationToReplace);
+  $response = $ionicCloudApi->push->notifications->replace($notificationToReplace);
 
   // Do what you want with $response->data
 
