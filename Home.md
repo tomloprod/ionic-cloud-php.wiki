@@ -8,5 +8,8 @@ Library that allows you to consume the **Ionic Cloud API**: *Push*, *Auth* and *
 Then you can use:
 
 - [Push API](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API)
+  - [Device tokens](https://github.com/tomloprod/ionic-cloud-php/wiki/Push-API:-Device-tokens)
+  - Messages
+  - Notifications
 - Deploy API
 - Auth API
